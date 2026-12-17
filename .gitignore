@@ -1,0 +1,47 @@
+# Local Python environments
+.venv/
+venv/
+env/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Temporary verification and debugging artifacts
+.verification_tmp/
+verification_tmp/
+tmp/
+temp/
+*.tmp
+*.bak
+debug_*.py
+scratch_*.py
+temp_*.py
+*.log
+
+# Local editor configuration
+.vscode/
+.idea/
+
+# Environment and credential files
+.env
+.env.*
+!.env.example
+secrets.json
+*.key
+*.pem
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Private internal working documents
+PROGRESS.md
+MoonLab_GPT_Handoff_Guide.md
+GPT_Handoff_Guide.md
