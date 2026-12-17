@@ -80,8 +80,8 @@ def validate_raw(df):
             and (df[METRICS[3:]] >= 0).all().all(), "Invalid search metrics")
 
 
-def save_figure(fig, filename):
-    fig.savefig(OUT / filename, dpi=300, bbox_inches="tight")
+def save_figure(fig, filename, bbox_inches="tight"):
+    fig.savefig(OUT / filename, dpi=300, bbox_inches=bbox_inches)
     plt.close(fig)
     print("Figure saved:", filename)
 
@@ -203,7 +203,12 @@ def plot_paired_comparison(paired):
         ("expanded_count", "Dijkstra", "A*", "A* vs Dijkstra: expansions"),
         ("runtime_ms", "Dijkstra", "A*", "A* vs Dijkstra: runtime"),
     ]
-    fig, axes = plt.subplots(2, 3, figsize=(15, 8), layout="constrained")
+    # Fixed canvas and reserved margins keep the full 2x3 figure stable in
+    # GitHub's narrow renderer without tight-bbox expansion.
+    fig, axes = plt.subplots(
+        2, 3, figsize=(12.4, 8.8),
+        gridspec_kw={"height_ratios": [1.15, 1.0]},
+    )
     outcomes = ["Win", "Tie", "Loss"]
     outcome_colors = ["seagreen", "lightgray", "indianred"]
     for j, (metric, baseline, challenger, title) in enumerate(specs):
@@ -238,10 +243,18 @@ def plot_paired_comparison(paired):
         for panel in (ax, counts_ax):
             panel.set_xticks(range(4), [scenario_label(s) for s in SCENARIOS])
     handles, labels = axes[1, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncol=3)
+    fig.legend(
+        handles, labels, loc="lower center",
+        bbox_to_anchor=(0.5, 0.018), ncol=3, frameon=True,
+    )
     fig.suptitle(f"MoonLab — Paired Comparison | weight={FOCUS_WEIGHT}\n"
-                 "Positive improvement = lower metric; black line = median")
-    save_figure(fig, "multi_map_paired_comparison.png")
+                 "Positive improvement = lower metric; black line = median",
+                 y=0.975, fontsize=14)
+    fig.subplots_adjust(
+        left=0.075, right=0.985, top=0.855, bottom=0.155,
+        wspace=0.24, hspace=0.32,
+    )
+    save_figure(fig, "multi_map_paired_comparison.png", bbox_inches=None)
 
 
 # 导出全部权重统计；重点图的权重选择不影响CSV中的数据覆盖范围。
